@@ -1,8 +1,3 @@
-title: Specifying a character encoding scheme
-author:
-- Baptiste Mathus
-date: 2013-01-27
-
 <!--
 Licensed to the Apache Software Foundation (ASF) under one
 or more contributor license agreements.  See the NOTICE file
