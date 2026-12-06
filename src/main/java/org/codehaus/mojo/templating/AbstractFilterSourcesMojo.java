@@ -46,6 +46,7 @@ import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
+import org.apache.maven.shared.filtering.ChangeDetection;
 import org.apache.maven.shared.filtering.MavenFilteringException;
 import org.apache.maven.shared.filtering.MavenResourcesExecution;
 import org.apache.maven.shared.filtering.MavenResourcesFiltering;
@@ -254,7 +255,7 @@ public abstract class AbstractFilterSourcesMojo extends AbstractMojo {
                 session);
         mavenResourcesExecution.setInjectProjectBuildFilters(useBuildFilters);
         mavenResourcesExecution.setEscapeString(escapeString);
-        mavenResourcesExecution.setOverwrite(overwrite);
+        mavenResourcesExecution.setChangeDetection(overwrite ? ChangeDetection.ALWAYS : ChangeDetection.CONTENT);
         setDelimitersForExecution(mavenResourcesExecution);
         try {
             mavenResourcesFiltering.filterResources(mavenResourcesExecution);
