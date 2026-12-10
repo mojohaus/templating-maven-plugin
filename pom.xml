@@ -134,7 +134,7 @@
       <!-- MavenXpp3Reader throws XmlPullParserException, which plexus-utils 4 moved to plexus-xml -->
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-xml</artifactId>
-      <version>3.1.1</version>
+      <version>3.1.2</version>
       <scope>test</scope>
     </dependency>
     <dependency>
