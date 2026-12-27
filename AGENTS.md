@@ -1,8 +1,5 @@
 # Agent guide for templating-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 - One module with two goals in `org.codehaus.mojo.templating`: `filter-sources`
@@ -18,13 +15,15 @@ what the code and the POMs do not make obvious.
 
 - On a local build Spotless applies the formatting; it also reformats Markdown, so run
   `mvn spotless:apply` after editing the README or this file.
-- The parent, `mojo-parent`, sets `maven.compiler.release` to 8, so main code must use the Java 8
-  API.
+- Use the Java 8 API in main code (`mojo-parent` sets `maven.compiler.release` to 8).
 - The plugin compiles against the latest Maven 3.9.x (`mavenVersion`) and declares a literal
   `<prerequisites><maven>3.9.0</maven>`; keep the two apart, so raising `mavenVersion` does not
   raise the prerequisite.
 
 ## Unit tests
+
+For interpolation changes, compare generated text for a resolved property and a literal that must
+survive filtering.
 
 - JUnit 5 with Mockito (`MockitoExtension`) and AssertJ. `MavenProjectStub.createProjectForITExample`
   builds a project from a POM under `src/test/resources`, such as `sample-simple`; the mojo is
@@ -67,8 +66,7 @@ what the code and the POMs do not make obvious.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the same
-pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - The goal pages are generated from the Javadoc of `FilterSourcesMojo`, `FilterTestSourcesMojo` and
   `AbstractFilterSourcesMojo`: a new or changed parameter gets a description, its default and an
