@@ -22,7 +22,6 @@ package org.codehaus.mojo.templating;
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import java.io.Closeable;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -381,9 +380,7 @@ public abstract class AbstractFilterSourcesMojo extends AbstractMojo {
     }
 
     private long getCrc32OfFile(final File target) throws IOException {
-        FileInputStream fis = null;
-        try {
-            fis = new FileInputStream(target);
+        try (FileInputStream fis = new FileInputStream(target)) {
             CRC32 crcMaker = new CRC32();
             byte[] buffer = new byte[CHECKSUM_BUFFER];
             int bytesRead;
@@ -392,16 +389,7 @@ public abstract class AbstractFilterSourcesMojo extends AbstractMojo {
             }
             return crcMaker.getValue();
         } catch (FileNotFoundException ex) {
-            close(fis);
             throw new IOException(ex.getLocalizedMessage(), ex);
-        } finally {
-            close(fis);
-        }
-    }
-
-    private void close(Closeable is) throws IOException {
-        if (is != null) {
-            is.close();
         }
     }
 
